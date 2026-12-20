@@ -54,10 +54,10 @@ curl -X POST http://localhost:8080/api/prestamos/validar \
 
 | Métrica | Antes | Después |
 | :--- | :--- | :--- |
-| Bugs |  |  |
-| Vulnerabilidades |  |  |
-| Cobertura |  |  |
-| Code Smells |  |  |
+| Bugs |  1| 0|
+| Vulnerabilidades |  0| 0 |
+| Cobertura |  81.2% |  > 60%|
+| Code Smells |  0|  < 2|
 
 ### Registro de commits en `feature/SonarQube`
 
