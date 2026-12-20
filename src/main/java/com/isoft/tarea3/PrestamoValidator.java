@@ -175,9 +175,13 @@ public class PrestamoValidator {
         Set<String> codigos = new HashSet<>();
         try (BufferedReader br = new BufferedReader(
                 new InputStreamReader(recurso.getInputStream(), StandardCharsets.UTF_8))) {
-            br.readLine(); // Omite encabezado CSV
             String linea;
+            boolean esEncabezado = true;
             while ((linea = br.readLine()) != null) {
+                if (esEncabezado) {
+                    esEncabezado = false;
+                    continue;
+                }
                 if (!linea.isBlank()) {
                     String[] cols = linea.split(SEPARADOR, -1);
                     codigos.add(cols[0].trim());
