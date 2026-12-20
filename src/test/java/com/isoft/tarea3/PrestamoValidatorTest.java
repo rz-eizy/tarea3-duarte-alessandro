@@ -37,6 +37,12 @@ class PrestamoValidatorTest {
     }
 
     @Test
+    void debeRechazarCadenaNull() {
+        PrestamoResponse res = validator.validar(null);
+        assertErrorUnico(res, CADENA, "La cadena debe contener exactamente 5 campos");
+    }
+
+    @Test
     void debeRechazarCodigoLibroFormatoInvalido() {
         PrestamoResponse res = validator.validar("inf-42,20.345.678-6,estudiante,2026-11-10,2026-11-17");
 
