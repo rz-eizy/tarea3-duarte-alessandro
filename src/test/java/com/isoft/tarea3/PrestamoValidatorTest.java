@@ -71,6 +71,18 @@ class PrestamoValidatorTest {
     }
 
     @Test
+    void debeRechazarRutFormatoCero() {
+        PrestamoResponse res = validator.validar("INF-0042,10003288-0,estudiante,2026-11-10,2026-11-17");
+        assertErrorUnico(res, RUT, "Formato de RUT no válido");
+    }
+
+    @Test
+    void debeRechazarRutFormatoK() {
+        PrestamoResponse res = validator.validar("INF-0042,18191162-K,estudiante,2026-11-10,2026-11-17");
+        assertErrorUnico(res, RUT, "Formato de RUT no válido");
+    }
+
+    @Test
     void debeRechazarTipoUsuarioInvalido() {
         PrestamoResponse res = validator.validar("INF-0042,20.345.678-6,profesor,2026-11-10,2026-11-17");
 
