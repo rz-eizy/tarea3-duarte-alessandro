@@ -37,6 +37,12 @@ class PrestamoValidatorTest {
     }
 
     @Test
+    void debeRechazarCadenaNull() {
+        PrestamoResponse res = validator.validar(null);
+        assertErrorUnico(res, CADENA, "La cadena debe contener exactamente 5 campos");
+    }
+
+    @Test
     void debeRechazarCodigoLibroFormatoInvalido() {
         PrestamoResponse res = validator.validar("inf-42,20.345.678-6,estudiante,2026-11-10,2026-11-17");
 
@@ -62,6 +68,18 @@ class PrestamoValidatorTest {
         PrestamoResponse res = validator.validar("INF-0042,20.345.678-9,estudiante,2026-11-10,2026-11-17");
 
         assertErrorUnico(res, RUT, "Dígito verificador incorrecto");
+    }
+
+    @Test
+    void debeRechazarRutFormatoCero() {
+        PrestamoResponse res = validator.validar("INF-0042,10003288-0,estudiante,2026-11-10,2026-11-17");
+        assertErrorUnico(res, RUT, "Formato de RUT no válido");
+    }
+
+    @Test
+    void debeRechazarRutFormatoK() {
+        PrestamoResponse res = validator.validar("INF-0042,18191162-K,estudiante,2026-11-10,2026-11-17");
+        assertErrorUnico(res, RUT, "Formato de RUT no válido");
     }
 
     @Test
